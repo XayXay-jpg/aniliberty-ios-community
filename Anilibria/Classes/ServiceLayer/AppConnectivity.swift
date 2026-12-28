@@ -8,6 +8,13 @@ final class AppConnectivity {
     private let monitor: NWPathMonitor?
     private let offline = CurrentValueSubject<Bool?, Never>(nil)
 
+    // A VPN can change the route while both paths remain satisfied.
+    // Feed failures are not path changes, so keep these events separate.
+    private let path = CurrentValueSubject<Bool?, Never>(nil)
+    var pathAvailability: AnyPublisher<Bool, Never> {
+        path.compactMap { $0 }.eraseToAnyPublisher()
+    }
+
     // Wait for the first path callback. The initial currentPath can still be unsatisfied.
     var offlineChanges: AnyPublisher<Bool, Never> {
         offline.compactMap { $0 }.removeDuplicates().eraseToAnyPublisher()
@@ -26,6 +33,7 @@ final class AppConnectivity {
         }
         #endif
         monitor?.pathUpdateHandler = { [weak self] path in
+            self?.path.send(path.status == .satisfied)
             self?.setOffline(path.status == .unsatisfied)
         }
         monitor?.start(queue: .main)
