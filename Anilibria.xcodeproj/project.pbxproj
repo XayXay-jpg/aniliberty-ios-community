@@ -1,0 +1,717 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 70;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		38774EAB854BF1C50742ECC6 /* GenerateLocalizations */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = F2414B18E3029335D4BBA798 /* Build configuration list for PBXAggregateTarget "GenerateLocalizations" */;
+			buildPhases = (
+				C70D848E2DF06F05001ADEBE /* L10n */,
+			);
+			dependencies = ();
+			name = GenerateLocalizations;
+			productName = GenerateLocalizations;
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		C72BFEEA2B0F687E0093FD64 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = C72BFEE92B0F687E0093FD64 /* Kingfisher */; };
+		C72BFEED2B0F69160093FD64 /* DITranquillity in Frameworks */ = {isa = PBXBuildFile; productRef = C72BFEEC2B0F69160093FD64 /* DITranquillity */; };
+		C7B0F2CC22D6F0B100540CA9 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C7B0F2CB22D6F0B100540CA9 /* WebKit.framework */; };
+		C7F05CA82E4EFC45006A021F /* AppMetricaCore in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = C7F05CA72E4EFC45006A021F /* AppMetricaCore */; };
+		C7F05CAA2E4EFC45006A021F /* AppMetricaCrashes in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = C7F05CA92E4EFC45006A021F /* AppMetricaCrashes */; };
+		423275A91A3BA6186C82CB06 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = BFCA7B09362845276EE2056D /* Kingfisher */; };
+		A8BE8979583145D146A0F49E /* DITranquillity in Frameworks */ = {isa = PBXBuildFile; productRef = 86F2839AFCB51F3896B7B901 /* DITranquillity */; };
+		71CDAC7B981398F6AE73E5EA /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C7B0F2CB22D6F0B100540CA9 /* WebKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C7D4626A22CC73DF00E763DF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C7D4623722CC73DF00E763DF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C7D4623E22CC73DF00E763DF;
+			remoteInfo = AniLiberty;
+		};
+		0D3810C9DE321EFB12939580 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C7D4623722CC73DF00E763DF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 38774EAB854BF1C50742ECC6;
+			remoteInfo = GenerateLocalizations;
+		};
+		EC594E82606EC2843B0C1DC9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C7D4623722CC73DF00E763DF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 38774EAB854BF1C50742ECC6;
+			remoteInfo = GenerateLocalizations;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4880C22F23DAD192006FABE1 /* Embed PlugIns */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+			);
+			name = "Embed PlugIns";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		C7B0F2CB22D6F0B100540CA9 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		C7D4623F22CC73DF00E763DF /* AniLiberty.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AniLiberty.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C7D4626022CC73DF00E763DF /* AniLibertyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AniLibertyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D45E8985901258098A94C019 /* Application.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Application.xcconfig; sourceTree = "<group>"; };
+		DEFAB87A54B066DB396C1046 /* AniLibertyDev.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = AniLibertyDev.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		C72B5FAB2CB11F3B00AC89EE /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Resources/Info.plist,
+				Resources/Localize/GenerationScript,
+				Resources/Localize/GenerationScript.swift,
+				Vendor/SpringIndicator/LICENSE,
+			);
+			target = C7D4623E22CC73DF00E763DF /* AniLiberty */;
+		};
+		03E38DEAD4809CA3D21CCFE8 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Resources/Info.plist,
+				Resources/Localize/GenerationScript,
+				Resources/Localize/GenerationScript.swift,
+				Vendor/SpringIndicator/LICENSE,
+			);
+			target = B9AEB9AECCB9CFC110B678CA /* AniLibertyDev */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		C72B5E612CB11F3B00AC89EE /* Anilibria */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (03E38DEAD4809CA3D21CCFE8 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, C72B5FAB2CB11F3B00AC89EE /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {Classes/PresentationLayer/Modules/ActionSheet/ActionSheetContracts.swift = sourcecode.swift; Classes/PresentationLayer/Modules/ActionSheet/ActionSheetPresenter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/ActionSheet/ActionSheetRouter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Catalog/MRCatalogAssembly.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Catalog/MRCatalogContracts.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Catalog/MRCatalogPresenter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Catalog/MRCatalogRouter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Catalog/MRCatalogView.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Feed/MRFeedAssembly.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Feed/MRFeedContracts.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Feed/MRFeedPresenter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Feed/MRFeedRouter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Feed/MRFeedView.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Filter/MRFilterAssembly.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Filter/MRFilterContracts.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Filter/MRFilterPresenter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Filter/MRFilterRouter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Filter/MRFilterView.swift = sourcecode.swift; Classes/PresentationLayer/Modules/History/MRHistoryAssembly.swift = sourcecode.swift; Classes/PresentationLayer/Modules/History/MRHistoryContracts.swift = sourcecode.swift; Classes/PresentationLayer/Modules/History/MRHistoryPresenter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/History/MRHistoryRouter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/History/MRHistoryView.swift = sourcecode.swift; Classes/PresentationLayer/Modules/MainContainer/MRMainContainerAssembly.swift = sourcecode.swift; Classes/PresentationLayer/Modules/MainContainer/MRMainContainerContracts.swift = sourcecode.swift; Classes/PresentationLayer/Modules/MainContainer/MRMainContainerPresenter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/MainContainer/MRMainContainerRouter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/MainContainer/MRMainContainerView.swift = sourcecode.swift; Classes/PresentationLayer/Modules/News/MRNewsAssembly.swift = sourcecode.swift; Classes/PresentationLayer/Modules/News/MRNewsContracts.swift = sourcecode.swift; Classes/PresentationLayer/Modules/News/MRNewsPresenter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/News/MRNewsRouter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/News/MRNewsView.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Other/MROtherAssembly.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Other/MROtherContracts.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Other/MROtherPresenter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Other/MROtherRouter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Other/MROtherView.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Player/MRPlayerAssembly.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Player/MRPlayerRouter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Player/MRPlayerView.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Player/PlayerViewModel.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Schedule/MRScheduleAssembly.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Schedule/MRScheduleContracts.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Schedule/MRSchedulePresenter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Schedule/MRScheduleRouter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Schedule/MRScheduleView.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Search/MRSearchAssembly.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Search/MRSearchContracts.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Search/MRSearchPresenter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Search/MRSearchRouter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Search/MRSearchView.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Series/MRSeriesAssembly.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Series/MRSeriesContracts.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Series/MRSeriesPresenter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Series/MRSeriesRouter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Series/MRSeriesView.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Settings/MRSettingsAssembly.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Settings/MRSettingsContracts.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Settings/MRSettingsPresenter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Settings/MRSettingsRouter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/Settings/MRSettingsView.swift = sourcecode.swift; Classes/PresentationLayer/Modules/SignIn/MRSignInAssembly.swift = sourcecode.swift; Classes/PresentationLayer/Modules/SignIn/MRSignInContracts.swift = sourcecode.swift; Classes/PresentationLayer/Modules/SignIn/MRSignInPresenter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/SignIn/MRSignInRouter.swift = sourcecode.swift; Classes/PresentationLayer/Modules/SignIn/MRSignInView.swift = sourcecode.swift; }; explicitFolders = (); path = Anilibria; sourceTree = "<group>"; };
+		C7D4626122CC73DF00E763DF /* AniLibertyTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = AniLibertyTests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C7D4623C22CC73DF00E763DF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C72BFEED2B0F69160093FD64 /* DITranquillity in Frameworks */,
+				C7F05CAA2E4EFC45006A021F /* AppMetricaCrashes in Frameworks */,
+				C7F05CA82E4EFC45006A021F /* AppMetricaCore in Frameworks */,
+				C72BFEEA2B0F687E0093FD64 /* Kingfisher in Frameworks */,
+				C7B0F2CC22D6F0B100540CA9 /* WebKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C7D4626722CC73DF00E763DF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E596893E98C09B86CCEA3B7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				423275A91A3BA6186C82CB06 /* Kingfisher in Frameworks */,
+				A8BE8979583145D146A0F49E /* DITranquillity in Frameworks */,
+				71CDAC7B981398F6AE73E5EA /* WebKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1E00FA7C1790713686A9CDAF /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C7B0F2CB22D6F0B100540CA9 /* WebKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C7D4623622CC73DF00E763DF = {
+			isa = PBXGroup;
+			children = (
+				D45E8985901258098A94C019 /* Application.xcconfig */,
+				C72B5E612CB11F3B00AC89EE /* Anilibria */,
+				C7D4626122CC73DF00E763DF /* AniLibertyTests */,
+				C7D4624022CC73DF00E763DF /* Products */,
+				1E00FA7C1790713686A9CDAF /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		C7D4624022CC73DF00E763DF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C7D4623F22CC73DF00E763DF /* AniLiberty.app */,
+				DEFAB87A54B066DB396C1046 /* AniLibertyDev.app */,
+				C7D4626022CC73DF00E763DF /* AniLibertyTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C7D4623E22CC73DF00E763DF /* AniLiberty */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C7D4625122CC73E100E763DF /* Build configuration list for PBXNativeTarget "AniLiberty" */;
+			buildPhases = (
+				C7D4623B22CC73DF00E763DF /* Sources */,
+				C7D4623C22CC73DF00E763DF /* Frameworks */,
+				C7D4623D22CC73DF00E763DF /* Resources */,
+				4880C22F23DAD192006FABE1 /* Embed PlugIns */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D44BC1E1DD4FC27EFB9EBAB1 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C72B5E612CB11F3B00AC89EE /* Anilibria */,
+			);
+			name = AniLiberty;
+			packageProductDependencies = (
+				C72BFEE92B0F687E0093FD64 /* Kingfisher */,
+				C72BFEEC2B0F69160093FD64 /* DITranquillity */,
+				C7F05CA72E4EFC45006A021F /* AppMetricaCore */,
+				C7F05CA92E4EFC45006A021F /* AppMetricaCrashes */,
+			);
+			productName = Anilibria;
+			productReference = C7D4623F22CC73DF00E763DF /* AniLiberty.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C7D4626222CC73DF00E763DF /* AniLibertyTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C7D4626322CC73DF00E763DF /* Build configuration list for PBXNativeTarget "AniLibertyTests" */;
+			buildPhases = (
+				C7D4626622CC73DF00E763DF /* Sources */,
+				C7D4626722CC73DF00E763DF /* Frameworks */,
+				C7D4626822CC73DF00E763DF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C7D4626922CC73DF00E763DF /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C7D4626122CC73DF00E763DF /* AniLibertyTests */,
+			);
+			name = AniLibertyTests;
+			productName = AniLibertyTests;
+			productReference = C7D4626022CC73DF00E763DF /* AniLibertyTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B9AEB9AECCB9CFC110B678CA /* AniLibertyDev */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D683EF1C4248B2A5510ADD22 /* Build configuration list for PBXNativeTarget "AniLibertyDev" */;
+			buildPhases = (
+				06441122C6D2940EDAFD118B /* Sources */,
+				7E596893E98C09B86CCEA3B7 /* Frameworks */,
+				4E22397968F5EBBA29C6A2E6 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = (
+				FE2E6BB428B8368CDAF6E015 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C72B5E612CB11F3B00AC89EE /* Anilibria */,
+			);
+			name = AniLibertyDev;
+			packageProductDependencies = (
+				BFCA7B09362845276EE2056D /* Kingfisher */,
+				86F2839AFCB51F3896B7B901 /* DITranquillity */,
+			);
+			productName = AniLibertyDev;
+			productReference = DEFAB87A54B066DB396C1046 /* AniLibertyDev.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C7D4623722CC73DF00E763DF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 1020;
+				LastUpgradeCheck = 1640;
+				ORGANIZATIONNAME = "Иван Морозов";
+				TargetAttributes = {
+					C7D4623E22CC73DF00E763DF = {
+						CreatedOnToolsVersion = 10.2.1;
+						SystemCapabilities = {
+							com.apple.BackgroundModes = {
+								enabled = 1;
+							};
+							com.apple.Push = {
+								enabled = 1;
+							};
+						};
+					};
+					C7D4626222CC73DF00E763DF = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = C7D4623E22CC73DF00E763DF;
+					};
+				};
+			};
+			buildConfigurationList = C7D4623A22CC73DF00E763DF /* Build configuration list for PBXProject "Anilibria" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				ru,
+			);
+			mainGroup = C7D4623622CC73DF00E763DF;
+			packageReferences = (
+				C72BFEE82B0F687E0093FD64 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				C72BFEEB2B0F69160093FD64 /* XCRemoteSwiftPackageReference "DITranquillity" */,
+				C7F05CA62E4EFC45006A021F /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */,
+			);
+			productRefGroup = C7D4624022CC73DF00E763DF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C7D4623E22CC73DF00E763DF /* AniLiberty */,
+				C7D4626222CC73DF00E763DF /* AniLibertyTests */,
+				B9AEB9AECCB9CFC110B678CA /* AniLibertyDev */,
+				38774EAB854BF1C50742ECC6 /* GenerateLocalizations */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C7D4623D22CC73DF00E763DF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C7D4626822CC73DF00E763DF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E22397968F5EBBA29C6A2E6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		C70D848E2DF06F05001ADEBE /* L10n */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/${PROJECT_NAME}/Resources/Localize/GenerationScript.swift",
+				"$(SRCROOT)/${PROJECT_NAME}/Resources/Localize/Localizable.xcstrings",
+			);
+			name = L10n;
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/${PROJECT_NAME}/Resources/Localize/Localizable.swift",
+				"$(DERIVED_FILE_DIR)/GenerationScript",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\ncd \"$SRCROOT/$PROJECT_NAME/Resources/Localize\"\ngenerator=\"$DERIVED_FILE_DIR/GenerationScript\"\nxcrun --sdk macosx swiftc -parse-as-library \"$SCRIPT_INPUT_FILE_0\" -o \"$generator\"\n\"$generator\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C7D4623B22CC73DF00E763DF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C7D4626622CC73DF00E763DF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		06441122C6D2940EDAFD118B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C7D4626922CC73DF00E763DF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C7D4623E22CC73DF00E763DF /* AniLiberty */;
+			targetProxy = C7D4626A22CC73DF00E763DF /* PBXContainerItemProxy */;
+		};
+		D44BC1E1DD4FC27EFB9EBAB1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 38774EAB854BF1C50742ECC6 /* GenerateLocalizations */;
+			targetProxy = 0D3810C9DE321EFB12939580 /* PBXContainerItemProxy */;
+		};
+		FE2E6BB428B8368CDAF6E015 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 38774EAB854BF1C50742ECC6 /* GenerateLocalizations */;
+			targetProxy = EC594E82606EC2843B0C1DC9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		C7D4624F22CC73E100E763DF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CURRENT_PROJECT_VERSION = 46;
+				MARKETING_VERSION = 2.7.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.aniliberty.community;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				COMPILATION_CACHE_ENABLE_CACHING = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		C7D4625022CC73E100E763DF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CURRENT_PROJECT_VERSION = 46;
+				MARKETING_VERSION = 2.7.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.aniliberty.community;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C7D4625222CC73E100E763DF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D45E8985901258098A94C019 /* Application.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		C7D4625322CC73E100E763DF /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D45E8985901258098A94C019 /* Application.xcconfig */;
+			buildSettings = {
+				DEPLOYMENT_POSTPROCESSING = YES;
+				STRIP_INSTALLED_PRODUCT = YES;
+				STRIP_STYLE = all;
+				ONLY_ACTIVE_ARCH = NO;
+			};
+			name = Release;
+		};
+		C7D4626422CC73DF00E763DF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.aniliberty.community.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AniLiberty.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AniLiberty";
+			};
+			name = Debug;
+		};
+		C7D4626522CC73DF00E763DF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.aniliberty.community.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AniLiberty.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AniLiberty";
+			};
+			name = Release;
+		};
+		F7ABF3FCA11511F705EB22C8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		9D8B8554263BFAC043A71FAD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		656BCBA1B9AC8A74F289CF15 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D45E8985901258098A94C019 /* Application.xcconfig */;
+			buildSettings = {
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ANILIBERTY_DEV";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		2E5163732D9D67FB88C21EE7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D45E8985901258098A94C019 /* Application.xcconfig */;
+			buildSettings = {
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ANILIBERTY_DEV";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C7D4623A22CC73DF00E763DF /* Build configuration list for PBXProject "Anilibria" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C7D4624F22CC73E100E763DF /* Debug */,
+				C7D4625022CC73E100E763DF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C7D4625122CC73E100E763DF /* Build configuration list for PBXNativeTarget "AniLiberty" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C7D4625222CC73E100E763DF /* Debug */,
+				C7D4625322CC73E100E763DF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C7D4626322CC73DF00E763DF /* Build configuration list for PBXNativeTarget "AniLibertyTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C7D4626422CC73DF00E763DF /* Debug */,
+				C7D4626522CC73DF00E763DF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2414B18E3029335D4BBA798 /* Build configuration list for PBXAggregateTarget "GenerateLocalizations" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F7ABF3FCA11511F705EB22C8 /* Debug */,
+				9D8B8554263BFAC043A71FAD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D683EF1C4248B2A5510ADD22 /* Build configuration list for PBXNativeTarget "AniLibertyDev" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				656BCBA1B9AC8A74F289CF15 /* Debug */,
+				2E5163732D9D67FB88C21EE7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C72BFEE82B0F687E0093FD64 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = exactVersion;
+				version = 7.10.0;
+			};
+		};
+		C72BFEEB2B0F69160093FD64 /* XCRemoteSwiftPackageReference "DITranquillity" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ivlevAstef/DITranquillity.git";
+			requirement = {
+				kind = exactVersion;
+				version = 4.5.0;
+			};
+		};
+		C7F05CA62E4EFC45006A021F /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/appmetrica/appmetrica-sdk-ios";
+			requirement = {
+				kind = exactVersion;
+				version = 5.12.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C72BFEE92B0F687E0093FD64 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C72BFEE82B0F687E0093FD64 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+		C72BFEEC2B0F69160093FD64 /* DITranquillity */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C72BFEEB2B0F69160093FD64 /* XCRemoteSwiftPackageReference "DITranquillity" */;
+			productName = DITranquillity;
+		};
+		C7F05CA72E4EFC45006A021F /* AppMetricaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C7F05CA62E4EFC45006A021F /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */;
+			productName = AppMetricaCore;
+		};
+		C7F05CA92E4EFC45006A021F /* AppMetricaCrashes */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C7F05CA62E4EFC45006A021F /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */;
+			productName = AppMetricaCrashes;
+		};
+		BFCA7B09362845276EE2056D /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C72BFEE82B0F687E0093FD64 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+		86F2839AFCB51F3896B7B901 /* DITranquillity */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C72BFEEB2B0F69160093FD64 /* XCRemoteSwiftPackageReference "DITranquillity" */;
+			productName = DITranquillity;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C7D4623722CC73DF00E763DF /* Project object */;
+}
