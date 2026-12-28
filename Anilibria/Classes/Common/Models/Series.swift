@@ -14,7 +14,23 @@ public struct Series: Codable, Hashable {
     let isOngoing: Bool
     let ageRating: AgeRating?
     let publishDay: DescribedValue<WeekDay>?
-    let desc: NSAttributedString?
+    // HTML import can synchronously require WebKit's main-thread initialization.
+    // Never start it from JSON decoding on a URLSession delegate queue.
+    @MainActor private static let descriptions: NSCache<NSString, NSAttributedString> = {
+        let cache = NSCache<NSString, NSAttributedString>()
+        cache.countLimit = 100
+        return cache
+    }()
+
+    @MainActor var desc: NSAttributedString? {
+        guard !originalDesc.isEmpty else { return nil }
+        let key = originalDesc as NSString
+        if let cached = Self.descriptions.object(forKey: key) { return cached }
+        let value = AttributedConverter(css: Css.text()).convert(from: originalDesc)
+        if let value { Self.descriptions.setObject(value, forKey: key) }
+        return value
+    }
+
     let notification: String
     let episodesTotal: Int?
     let isInProduction: Bool
@@ -80,7 +96,6 @@ public struct Series: Codable, Hashable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let urlConverter = URLConverter()
         let dateConverter = DateConverter()
-        let atributedContverter = AttributedConverter(css: Css.text())
         id = try container.decode(required: .id)
         type = container.decode(.type)
         year = container.decode(.year)
@@ -97,7 +112,6 @@ public struct Series: Codable, Hashable {
         ageRating = container.decode(.ageRating)
         publishDay = container.decode(.publishDay)
         originalDesc = container.decode(.originalDesc) ?? ""
-        desc = atributedContverter.convert(from: originalDesc)
         notification = container.decode(.notification) ?? ""
         episodesTotal = container.decode(.episodesTotal)
         isInProduction = container.decode(.isInProduction) ?? false
@@ -194,7 +208,6 @@ extension Series {
         self.isOngoing = false
         self.ageRating = nil
         self.publishDay = nil
-        self.desc = nil
         self.notification = ""
         self.episodesTotal = episodesTotal ?? playlist.count
         self.isInProduction = false

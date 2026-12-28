@@ -4,6 +4,7 @@ import Foundation
 /// Leave master playlists, byte ranges, separate tracks and encryption to AVFoundation.
 struct HLSMediaPlaylist {
     let segments: [URL]
+    let durations: [Double]
     let localPlaylist: Data
 
     init(data: Data, source: URL) throws {
@@ -14,6 +15,7 @@ struct HLSMediaPlaylist {
                     "#EXT-X-PLAYLIST-TYPE", "#EXT-X-INDEPENDENT-SEGMENTS", "#EXT-X-DISCONTINUITY",
                     "#EXTINF", "#EXT-X-ENDLIST"]
         var urls: [URL] = []
+        var lengths: [Double] = []
         var lines: [String] = []
         var expectsSegment = false
         for line in text.components(separatedBy: .newlines) where !line.isEmpty {
@@ -21,7 +23,10 @@ struct HLSMediaPlaylist {
                 let tag = String(line.prefix { $0 != ":" })
                 guard tags.contains(tag) else { throw URLError(.unsupportedURL) }
                 if tag == "#EXTINF" {
-                    guard !expectsSegment else { throw URLError(.cannotParseResponse) }
+                    guard !expectsSegment, line.hasPrefix("#EXTINF:"),
+                          let seconds = Double(line.dropFirst(8).prefix { $0 != "," }),
+                          seconds.isFinite, seconds > 0 else { throw URLError(.cannotParseResponse) }
+                    lengths.append(seconds)
                     expectsSegment = true
                 }
                 lines.append(line)
@@ -38,6 +43,7 @@ struct HLSMediaPlaylist {
             throw URLError(.cannotParseResponse)
         }
         segments = urls
+        durations = lengths
         localPlaylist = Data((lines.joined(separator: "\n") + "\n").utf8)
     }
 }
