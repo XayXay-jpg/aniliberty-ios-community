@@ -24,6 +24,10 @@ public final class DefaultPlayerView: UIView, Player {
     private var stallTimer: AnyCancellable?
     private var lastProgressTime = ProcessInfo.processInfo.systemUptime
     private var lastPosition: Double = 0
+    private var pathSubscription: AnyCancellable?
+    private var recovery = StreamRecovery()
+    private var standby: AVPlayer?
+    private var preparingSince: TimeInterval = 0
     private var lastStallReport: Double = 0
 
     public private(set) var duration: Double?
@@ -55,6 +59,16 @@ public final class DefaultPlayerView: UIView, Player {
     public func getErrors() -> AnyPublisher<Error, Never> { errorRelay.eraseToAnyPublisher() }
 
     public func setVideo(url: URL) -> AnyPublisher<Double?, Error> {
+        discardStandby()
+        pathSubscription = nil
+        recovery = StreamRecovery()
+        if !url.isFileURL {
+            pathSubscription = AppConnectivity.shared.pathAvailability.sink { [weak self] available in
+                guard let self else { return }
+                self.discardStandby()
+                self.recovery.pathChanged(available: available, now: ProcessInfo.processInfo.systemUptime)
+            }
+        }
         generation = UUID()
         let loadID = generation
         cancelSeek()
@@ -75,10 +89,8 @@ public final class DefaultPlayerView: UIView, Player {
 
         let asset = AVURLAsset(url: url)
         self.asset = asset
-        let item = AVPlayerItem(asset: asset)
-        item.audioTimePitchAlgorithm = .timeDomain
+        let item = makeItem(asset: asset)
         let player = AVPlayer(playerItem: item)
-        player.automaticallyWaitsToMinimizeStalling = true
         self.player = player
         playerLayer?.player = isBackground ? nil : player
         observe(player: player, item: item, generation: loadID)
@@ -130,6 +142,8 @@ public final class DefaultPlayerView: UIView, Player {
             completion(false)
             return
         }
+        discardStandby()
+        recovery.resetBuffer()
         cancelSeek()
         let id = UUID()
         seekID = id
@@ -179,6 +193,8 @@ public final class DefaultPlayerView: UIView, Player {
         player?.rate = Float(playbackRate)
     }
     public func pause() {
+        discardStandby()
+        recovery.resetBuffer()
         requestedPlayback = false
         player?.pause()
         isPlaying = false
@@ -231,6 +247,7 @@ public final class DefaultPlayerView: UIView, Player {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in
                 guard let self, self.generation == loadID, !self.didFinish else { return }
+                self.discardStandby()
                 self.didFinish = true
                 self.requestedPlayback = false
                 self.isPlaying = false
@@ -265,6 +282,7 @@ public final class DefaultPlayerView: UIView, Player {
         }
     }
     private func fail(_ error: Error) {
+        discardStandby()
         requestedPlayback = false
         player?.pause()
         isPlaying = false
@@ -290,11 +308,87 @@ public final class DefaultPlayerView: UIView, Player {
             timeObserver = nil
         }
     }
+    private func makeItem(asset: AVURLAsset) -> AVPlayerItem {
+        let item = AVPlayerItem(asset: asset)
+        item.audioTimePitchAlgorithm = .timeDomain
+        if !asset.url.isFileURL { item.preferredForwardBufferDuration = 30 }
+        return item
+    }
+
+    private func discardStandby() {
+        let old = standby
+        standby = nil
+        old?.currentItem?.cancelPendingSeeks()
+        old?.currentItem?.asset.cancelLoading()
+    }
+
+    private func checkStream(now: TimeInterval) {
+        guard let url = asset?.url, !url.isFileURL, let duration, let player,
+              let item = player.currentItem, item.status == .readyToPlay else { return }
+        let position = player.currentTime().seconds
+        let end = item.loadedTimeRanges.map(\.timeRangeValue).first {
+            $0.start.seconds <= position && position <= $0.end.seconds
+        }?.end.seconds
+        guard recovery.shouldPrepare(now: now, position: position, duration: duration, end: end,
+                                     rate: playbackRate, stalledFor: now - lastProgressTime) else {
+            discardStandby()
+            return
+        }
+
+        // Keep the original buffer playing while a fresh asset opens its own HLS requests.
+        if standby == nil {
+            let next = AVPlayer(playerItem: makeItem(asset: AVURLAsset(url: url)))
+            standby = next
+            preparingSince = now
+            next.seek(to: CMTime(seconds: position, preferredTimescale: 600))
+            PlaybackDiagnostics.record("HLS preparing replacement")
+            return
+        }
+        guard let next = standby else { return }
+        if next.currentItem?.status == .failed || now - preparingSince >= 12 {
+            discardStandby()
+            recovery.attempted(now: now)
+            return
+        }
+        guard let replacement = next.currentItem, replacement.status == .readyToPlay,
+              let replacementAsset = replacement.asset as? AVURLAsset,
+              (end ?? position) - position <= 2 * playbackRate else { return }
+        // A paused, detached player can defer seek completion until attached.
+        // Confirm that the actual target segment is available before swapping.
+        let target = player.currentTime()
+        guard replacement.loadedTimeRanges.map(\.timeRangeValue).contains(where: {
+            $0.start.seconds <= target.seconds && $0.end.seconds >= min(duration - 0.25, target.seconds + playbackRate)
+        }) else { return }
+        next.seek(to: target, toleranceBefore: .zero, toleranceAfter: .zero)
+        installStandby(next, item: replacement, asset: replacementAsset)
+    }
+
+    private func installStandby(_ next: AVPlayer, item: AVPlayerItem, asset: AVURLAsset) {
+        standby = nil
+        generation = UUID()
+        bag.removeAll()
+        removeTimeObserver()
+        player?.pause()
+        self.asset?.cancelLoading()
+        self.asset = asset
+        player = next
+        playerLayer?.player = isBackground ? nil : next
+        bufferingRelay.send(nil)
+        lastProgressTime = ProcessInfo.processInfo.systemUptime
+        recovery.attempted(now: lastProgressTime)
+        recovery.resetBuffer()
+        observe(player: next, item: item, generation: generation)
+        observeTime(player: next, generation: generation)
+        next.playImmediately(atRate: Float(playbackRate))
+        PlaybackDiagnostics.record("HLS replacement active")
+    }
+
     private func startStallMonitoring() {
         stallTimer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
             .sink { [weak self] _ in
                 guard let self, self.requestedPlayback, !self.isSeeking, !self.didFinish else { return }
                 let now = ProcessInfo.processInfo.systemUptime
+                self.checkStream(now: now)
                 guard now - self.lastProgressTime >= 5, now - self.lastStallReport >= 5 else { return }
                 self.lastStallReport = now
                 let buffer = self.bufferingRelay.value
